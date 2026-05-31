@@ -1,65 +1,92 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Hero from "@/components/sections/hero";
+import QRGenerator from "@/features/qr/qr-generator";
+import dynamic from "next/dynamic";
+import ContactSection from "@/components/sections/contact-section";
+import { BASE_URL, DEFAULT_METADATA } from "@/lib/constants";
+
+const QRTypesGrid = dynamic(() => import("@/components/sections/qr-types-grid"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const HowItWorks = dynamic(() => import("@/components/sections/how-it-works"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const UseCases = dynamic(() => import("@/components/sections/use-cases"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const FeaturesComparison = dynamic(() => import("@/components/sections/features-comparison"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const BusinessBenefits = dynamic(() => import("@/components/sections/business-benefits"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const WhyChooseUs = dynamic(() => import("@/components/sections/why-choose-us"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const Testimonials = dynamic(() => import("@/components/sections/testimonials"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const FAQ = dynamic(() => import("@/components/sections/faq"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const AIFeatures = dynamic(() => import("@/components/sections/ai-features"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const AdvancedFeatures = dynamic(() => import("@/components/sections/advanced-features"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const BlogPreview = dynamic(() => import("@/components/sections/blog-preview"), {
+  loading: () => <div className="h-96 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+const CTABanner = dynamic(() => import("@/components/sections/cta-banner"), {
+  loading: () => <div className="h-64 bg-gray-50 dark:bg-gray-900 animate-pulse rounded-3xl" />,
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
+  ...DEFAULT_METADATA,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: BASE_URL,
+    siteName: "Free QR Generator | VSNEXOS",
+    title: DEFAULT_METADATA.title,
+    description: DEFAULT_METADATA.description,
+    images: [{ url: `${BASE_URL}/logo_color.png`, width: 1200, height: 630, alt: "Free QR Generator | VSNEXOS" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_METADATA.title,
+    description: DEFAULT_METADATA.description,
+    images: [`${BASE_URL}/logo_color.png`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: { canonical: BASE_URL },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <Hero />
+      <section id="generator" className="container mx-auto py-8 sm:py-12 md:py-16">
+        <QRGenerator />
+      </section>
+      <QRTypesGrid />
+      <HowItWorks />
+      <UseCases />
+      <FeaturesComparison />
+      <BusinessBenefits />
+      <AIFeatures />
+      <AdvancedFeatures />
+      <WhyChooseUs />
+      <Testimonials />
+      <FAQ />
+      <BlogPreview />
+      <CTABanner />
+      <ContactSection />
+    </>
   );
 }
