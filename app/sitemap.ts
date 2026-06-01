@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...routes, ...blogRoutes].map((route) => ({
     url: `${BASE_URL}${route}`,
     lastModified,
-    changeFrequency: route === '' ? 'daily' : 'weekly' as any,
+    changeFrequency: route === '' ? 'daily' : 'weekly',
     priority: route === '' ? 1 : 0.8,
   }));
 }

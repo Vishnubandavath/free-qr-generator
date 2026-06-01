@@ -32,7 +32,8 @@ export default function LastUpdated() {
   const [date, setDate] = useState<string>('');
 
   useEffect(() => {
-    setDate(getDynamicLastUpdatedDate());
+    const timer = setTimeout(() => setDate(getDynamicLastUpdatedDate()), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   // Server-side (static pre-render) renders getDynamicLastUpdatedDate() using build time.

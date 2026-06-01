@@ -408,7 +408,7 @@ function QRControls({ qrType, onDataChange }: QRControlsProps) {
 function getDefaultValues(qrType: QRType) {
   switch (qrType) {
     case 'url':
-      return { url: 'https://vsnexos.com' };
+      return { url: 'https://free-qr-generator.vsnexos.com' };
     case 'text':
       return { text: '' };
     case 'wifi':

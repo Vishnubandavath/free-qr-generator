@@ -79,32 +79,52 @@ export function formatPaymentData(data: { upiId: string; amount?: string; descri
   return `upi://pay?pa=${data.upiId}${amount}${description}`;
 }
 
-export function formatQRData(type: string, data: any): string {
+type QRFormData = Record<string, string | undefined>;
+
+export function formatQRData(type: string, data: QRFormData): string {
   switch (type) {
     case 'url':
-      return data.url;
+      return data.url || '';
     case 'text':
-      return data.text;
+      return data.text || '';
     case 'wifi':
-      return formatWiFiData(data);
+      return formatWiFiData({
+        ssid: data.ssid || '',
+        password: data.password || '',
+        encryption: data.encryption || 'WPA',
+      });
     case 'email':
-      return formatEmailData(data);
+      return formatEmailData({ email: data.email || '', subject: data.subject, body: data.body });
     case 'phone':
-      return formatPhoneData(data.phone);
+      return formatPhoneData(data.phone || '');
     case 'sms':
-      return formatSMSData(data);
+      return formatSMSData({ phone: data.phone || '', message: data.message });
     case 'whatsapp':
-      return formatWhatsAppData(data);
+      return formatWhatsAppData({ phone: data.phone, message: data.message });
     case 'vcard':
-      return formatVCardData(data);
+      return formatVCardData({
+        firstName: data.firstName || '',
+        lastName: data.lastName,
+        phone: data.phone,
+        email: data.email,
+        company: data.company,
+        website: data.website,
+        address: data.address,
+      });
     case 'maps':
-      return formatMapsData(data);
+      return formatMapsData({ latitude: data.latitude || '', longitude: data.longitude || '', label: data.label });
     case 'event':
-      return formatEventData(data);
+      return formatEventData({
+        title: data.title,
+        startDate: data.startDate,
+        endDate: data.endDate,
+        location: data.location,
+        description: data.description,
+      });
     case 'social':
-      return data.url;
+      return data.url || '';
     case 'payment':
-      return formatPaymentData(data);
+      return formatPaymentData({ upiId: data.upiId || '', amount: data.amount, description: data.description });
     default:
       return String(data);
   }

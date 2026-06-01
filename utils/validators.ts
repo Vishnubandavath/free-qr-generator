@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { FieldValues } from 'react-hook-form';
 
 export const urlSchema = z.object({
   url: z.string().url('Please enter a valid URL'),
@@ -70,7 +71,7 @@ export const paymentSchema = z.object({
   description: z.string().optional(),
 });
 
-export const schemas: Record<string, any> = {
+export const schemas: Record<string, z.ZodType<unknown, FieldValues>> = {
   url: urlSchema,
   text: textSchema,
   wifi: wifiSchema,

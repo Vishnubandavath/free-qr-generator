@@ -11,7 +11,7 @@ interface QRTypePageProps {
   description: string;
   content: string;
   faqs: { question: string; answer: string }[];
-  jsonLd: any;
+  jsonLd: Record<string, unknown> | Record<string, unknown>[];
 }
 
 export default function QRTypePage({

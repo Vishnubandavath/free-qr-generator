@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { QRType, QRConfig } from '@/types/qr';
+import { QRType } from '@/types/qr';
 import { formatQRData } from '@/utils/formatters';
 import QRTypeSelector from './qr-type-selector';
 import QRControls from './qr-controls';
@@ -47,7 +47,7 @@ export default function QRGenerator({ defaultType }: { defaultType?: QRType }) {
 
   const handleDownload = async (format: 'svg' | 'png' | 'pdf' | 'webp', size?: number) => {
     const { downloadQR } = await import('@/lib/qr-generator');
-    await downloadQR(format as any, `free-qr-generator-${qrType}`, size);
+    await downloadQR(format, `free-qr-generator-${qrType}`, size);
     
     // Fire custom event to trigger saving this configuration into local storage history
     setTimeout(() => {

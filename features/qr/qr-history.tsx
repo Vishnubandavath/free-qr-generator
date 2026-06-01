@@ -59,7 +59,7 @@ export default function QRHistory({
     const storedHistory = localStorage.getItem('vsnexos-qr-history');
     if (storedHistory) {
       try {
-        setHistoryItems(JSON.parse(storedHistory));
+        setTimeout(() => setHistoryItems(JSON.parse(storedHistory) as HistoryItem[]), 0);
       } catch (e) {
         console.error('Failed to parse QR history', e);
       }
@@ -68,7 +68,7 @@ export default function QRHistory({
     const storedTemplates = localStorage.getItem('vsnexos-qr-templates');
     if (storedTemplates) {
       try {
-        setTemplates(JSON.parse(storedTemplates));
+        setTimeout(() => setTemplates(JSON.parse(storedTemplates) as StylingTemplate[]), 0);
       } catch (e) {
         console.error('Failed to parse QR templates', e);
       }

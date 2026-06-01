@@ -6,6 +6,9 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
+    "preview:cloudflare": "npm run build && npx wrangler pages dev out",
+    "deploy": "npm run deploy:cloudflare",
+    "deploy:cloudflare": "npm run build && npx wrangler pages deploy",
     "lint": "eslint"
   },
   "dependencies": {

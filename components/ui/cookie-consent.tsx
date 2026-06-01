@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cookie, X, ChevronDown, Check, Info } from 'lucide-react';
+import { Cookie, X, ChevronDown, Settings2 } from 'lucide-react';
 import Link from 'next/link';
-import { COOKIE_CATEGORIES, CookieCategory } from '@/lib/cookie-data';
+import { COOKIE_CATEGORIES } from '@/lib/cookie-data';
 
 const CONSENT_VERSION = '1.0';
 const STORAGE_KEY = 'vsnexos-cookie-consent-v1';
@@ -38,12 +38,12 @@ export function CookieConsent() {
       try {
         const { version, prefs } = JSON.parse(savedConsent);
         if (version === CONSENT_VERSION) {
-          setPreferences(prefs);
+          setTimeout(() => setPreferences(prefs), 0);
         } else {
-          setIsVisible(true);
+          setTimeout(() => setIsVisible(true), 0);
         }
-      } catch (e) {
-        setIsVisible(true);
+      } catch {
+        setTimeout(() => setIsVisible(true), 0);
       }
     }
   }, []);
@@ -283,28 +283,5 @@ export function CookieConsent() {
         )}
       </AnimatePresence>
     </>
-  );
-}
-
-// Add these Lucide icons that were used
-function Settings2(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M20 7h-9" />
-      <path d="M14 17H5" />
-      <circle cx="17" cy="17" r="3" />
-      <circle cx="7" cy="7" r="3" />
-    </svg>
   );
 }

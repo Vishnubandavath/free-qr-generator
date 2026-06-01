@@ -1,11 +1,12 @@
 import QRCodeStyling from 'qr-code-styling';
+import type { Options } from 'qr-code-styling/lib/types';
 import { QRConfig } from '@/types/qr';
 
 let qrInstance: QRCodeStyling | null = null;
-let lastOptions: any = null;
+let lastOptions: Options | null = null;
 
 export function createQRInstance(config: QRConfig): QRCodeStyling {
-  const options: any = {
+  const options: Options = {
     width: config.width || 300,
     height: config.height || 300,
     type: 'canvas' as const,
@@ -15,7 +16,7 @@ export function createQRInstance(config: QRConfig): QRCodeStyling {
       errorCorrectionLevel: config.errorCorrection || 'M',
     },
     dotsOptions: {
-      type: config.dotStyle || 'square',
+      type: config.dotStyle === 'diamond' ? 'square' : config.dotStyle || 'square',
       color: config.foregroundColor || '#000000',
       gradient: config.gradient
         ? {
@@ -38,7 +39,12 @@ export function createQRInstance(config: QRConfig): QRCodeStyling {
       imageSize: config.logo ? 0.4 : 0,
     },
     cornersSquareOptions: {
-      type: config.eyeStyle || 'square',
+      type:
+        config.eyeStyle === 'rounded'
+          ? 'extra-rounded'
+          : config.eyeStyle === 'circle'
+            ? 'dot'
+            : config.eyeStyle || 'square',
       color: config.foregroundColor || '#000000',
     },
     cornersDotOptions: {
@@ -115,7 +121,10 @@ export async function downloadQR(
           pdf.addImage(imgData, 'PNG', x, y, qrSize, qrSize);
           pdf.save(`${fileName}.pdf`);
         };
-        reader.readAsDataURL(new Blob([rawData as any]));
+        const qrBlob = rawData instanceof Blob
+          ? rawData
+          : new Blob([Uint8Array.from(rawData).buffer]);
+        reader.readAsDataURL(qrBlob);
       }
     }
 

@@ -177,7 +177,7 @@ For inquiries and support: [business@vsnexos.com](mailto:business@vsnexos.com)
 
 ## Developed by
 
-**VSNEXOS** - [https://vsnexos.com](https://vsnexos.com)
+**VSNEXOS** - [https://free-qr-generator.vsnexos.com](https://free-qr-generator.vsnexos.com)
 
 ---
 
